@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tariq app map</title>
+<meta name="claude:search" content="Screen map and product spec of the Tariq Quran app for iPhone, free plan. Read the verdict, open the clickable flow map, enlarge 138 screenshots grouped by area, and check the spec, prices, paywalls, bugs and gaps. White page with a deep teal header and coral paywalls. Also known as an app teardown, UX audit or walkthrough.">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Reem+Kufi:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a1b);--ink:light-dark(#10292b,#e6f1f0);--mut:light-dark(#526869,#9db4b4);--line:light-dark(#d3dfde,#284143);--soft:light-dark(#e9f3f1,#13282a);--teal:light-dark(#00666b,#5cc6c4);--acc:light-dark(#c93a1e,#ff8a6b);--accbg:light-dark(#fdeae4,#3a1d16)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,64px) max(16px,calc((100% - 1200px)/2),4vw)}
+.scroll{overflow-x:auto}
+h1,h2,h3{font-family:"Reem Kufi",Figtree,sans-serif;line-height:1.1;font-weight:600;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,50px)}h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:10px}h3{font-size:22px}
+p{margin:0;max-width:68ch}a{color:var(--teal)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.top{background:#005157;color:#fff;padding-bottom:0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px 48px;overflow:hidden}
+.top p{margin-top:18px;color:#d5eceb}.top .meta{font-size:14px;margin-bottom:28px}
+.phones{display:flex;gap:20px;justify-content:center;align-self:end;height:clamp(300px,38vw,470px)}
+.ph{flex:0 1 250px;border-radius:30px 30px 0 0;overflow:hidden;border:6px solid #06282b;border-bottom:0;background:#1a1a2e}
+.ph.b{margin-top:52px}.ph img{display:block;width:100%;height:auto}
+.nums{background:#00393e;color:#fff;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px;padding-block:24px}
+.nums b{display:block;font:600 34px/1.1 "Reem Kufi",sans-serif}.nums div{font-size:14px;line-height:1.35;color:#d5eceb}.nums .p b{color:#ffa088}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;padding:0 max(8px,calc((100% - 1216px)/2),calc(4vw - 8px))}
+nav a{flex:none;padding:12px 10px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}nav a:hover{color:var(--teal)}
+.lead{color:var(--mut);margin-bottom:24px}
+.soft{background:var(--soft)}
+/* flow */
+svg{display:block;font:600 13px Figtree,sans-serif}
+.e path{fill:none;stroke:var(--mut);stroke-width:1.3;opacity:.6}.e .ac{stroke:var(--acc);opacity:.75}
+.n rect{fill:var(--bg);stroke:var(--line);stroke-width:1.3}.n text{fill:var(--ink)}.n.hub rect{stroke:var(--teal);stroke-width:3}
+.n.g .st{fill:var(--acc);font-size:11.5px}.n.pay rect{fill:#c93a1e;stroke:#c93a1e}.n.pay text{fill:#fff}.n.pay .st2{font-size:12px;font-weight:400}
+.n.x rect{stroke-dasharray:4 3;fill:none}.n.x text{fill:var(--mut);font-weight:400;font-size:12px}a.n{cursor:pointer}a.n:hover rect{stroke:var(--acc);stroke-width:2.5}
+/* gallery */
+.gal h3{margin-top:44px}.gal h3 span{color:var(--mut);font-weight:500}.gal h3+p{color:var(--mut);margin:4px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:24px 16px}
+figure{margin:0}figure a{display:block}figure img{width:100%;height:auto;display:block;border-radius:14px;background:#1a1a2e}
+figcaption{font-size:14px;line-height:1.4;margin-top:8px;color:var(--mut)}figcaption b{display:block;color:var(--ink)}figcaption small{display:block;font-size:13px;overflow-wrap:anywhere;margin-top:3px;opacity:.85}
+/* spec */
+.spec{columns:2;column-gap:20px}.spec section{break-inside:avoid;background:var(--soft);border-radius:14px;padding:20px 22px;margin-bottom:20px}
+.spec ul{margin:10px 0 0;padding-left:18px}.spec li{margin-bottom:7px}
+.s{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;padding:2px 3px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--mut)}td:first-child{font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:36px 48px}.two h3,.mb{margin-bottom:12px}.gap{margin-top:40px}
+.note{font-size:14px;color:var(--mut);margin-top:12px}.bad{color:var(--acc);font-weight:700}
+.f{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+.f li{padding:14px 0;border-top:1px solid var(--line)}.f b{display:block;margin-bottom:3px}.f span{font-size:15px}
+.bugs b{color:var(--acc)}.obs b,.obs span{color:var(--mut)}
+.pill{display:inline-block;background:var(--acc);color:var(--bg);border-radius:8px;padding:2px 9px;font-size:18px;margin-left:6px}.pill.g{background:var(--mut)}
+.ch{margin:0;padding-left:18px}.ch li{margin-bottom:6px}
+dialog{border:0;padding:0;background:#071516;color:#fff;width:100vw;height:100dvh;max-width:none;max-height:none}
+dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+dialog img{width:100%;height:100%;object-fit:contain;padding:12px}
+.bar{display:flex;gap:10px;align-items:center;justify-content:center;padding:10px 16px max(14px,env(safe-area-inset-bottom));background:#0d2628}
+.bar p{flex:0 1 460px;font-size:14px;line-height:1.35}.bar b{display:block;font-size:16px}
+button{font:600 15px Figtree,sans-serif;min-width:48px;min-height:44px;border:1px solid #4a7476;background:none;color:#fff;border-radius:10px;padding:0 14px;cursor:pointer}button:disabled{opacity:.3}
+@media(max-width:860px){.spec{columns:1}.two,.f{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.top{grid-template-columns:minmax(0,1fr)}.top .meta{margin-bottom:0}.phones{height:330px;gap:14px}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}nav{position:static}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{flex-wrap:wrap}.bar p{order:-1;flex:1 0 100%}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 8em}.stack td::before{content:attr(data-l);float:left;width:7.5em;margin-left:-8em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])'))c.dataset.l=c.closest('table').rows[0].cells[c.cellIndex]?.textContent||''}).observe(document,{childList:true,subtree:true})</script>
+</head><body>
+<header class="band top"><div>
+<h1>Tariq is a calm Quran app with a generous free core and an insistent paywall</h1>
+<p>Tariq shows one Quran verse at a time. Around it are a full Quran reader, prayer times, a dhikr counter, a daily quiz and a daily checklist. Home is the only root: five round buttons and one pill open cards, and there is no tab bar.</p>
+<p>The free plan gives the Quran, prayer times and four themes. It limits the verses on Home each day. The largest problems are a wrong discount label, a Contact Us row that does not open, and stars on settings that are in fact free.</p>
+<p class="meta">Version 1.53.0 (215). iPhone 14 Pro, iOS 27.0.1. Fresh installation, free plan. 22 December 2026.</p>
+</div><div class="phones">{{HERO}}</div></header>
+<div class="band nums"><div><b>43</b>distinct screens (states count once)</div><div><b>138</b>screenshots</div><div class="p"><b>23</b>paywall entry points, on 3 paywalls</div><div><b>114</b>surahs, all free</div><div><b>4 of 51</b>themes are free</div><div><b>1 a day</b>new quiz theme, 50 in total</div></div>
+<nav class="scroll" aria-label="Sections"><a href="#map">Flow map</a><a href="#screens">Screens</a><a href="#spec">Spec</a><a href="#money">Prices</a><a href="#findings">Findings</a><a href="#gaps">Not covered</a></nav>
+<main>
+<div class="band" id="map"><h2>Everything starts from Home, and 21 paths end at one paywall</h2><p class="lead">Select a box to see its screenshots. A thick outline marks a hub. Coral marks a paywall and the paths to it. A dashed box leaves the app. On a small screen, move the map sideways.</p><div class="scroll" tabindex="0" aria-label="Flow map, scrollable">{{FLOW}}</div></div>
+<div class="band soft gal" id="screens"><h2>All 138 screens and states</h2><p class="lead">Select a screenshot to enlarge it. The file names match the files in the shots folder.</p>{{GAL}}</div>
+<div class="band" id="spec"><h2>Spec by area</h2><p class="lead">The small numbers open the screenshots. "Inferred" marks each point that I did not see directly.</p><div class="spec">{{SPEC}}</div></div>
+<div class="band soft" id="money"><h2>One Premium tier, sold at two different yearly prices</h2><p class="lead">Yearly is always the default. The last offer costs half of the usual yearly price, but it appears only once.</p>{{PLAN}}
+<div class="two gap"><div><h3>Free and Premium</h3>{{TIER}}<p class="note">The Premium column comes from the app's own text and locks. I did not test Premium.</p></div><div><h3>All 23 entry points</h3>{{ENT}}</div></div></div>
+<div class="band" id="findings"><h2>Bugs and UX issues <span class="pill">{{NB}}</span></h2><p class="lead">The most important ones are first.</p><ul class="f bugs">{{BUGS}}</ul>
+<h2 class="gap">Observations <span class="pill g">{{NO}}</span></h2><ul class="f obs">{{OBS}}</ul>
+<h3 class="gap mb">Numbers I checked</h3>{{CHK}}</div>
+<div class="band soft" id="gaps"><h2>Not covered</h2><p class="lead">What I did not test, and why.</p><ul class="f">{{NOT}}</ul>
+<div class="two gap"><div><h3>What stays changed in the app</h3><ul class="ch">{{CHG}}</ul></div><div><h3>What I put back</h3><p>{{UND}}</p></div></div></div>
+</main>
+<dialog id="lb" aria-label="Screenshot"><img id="li" alt=""><div class="bar"><button id="pv" aria-label="Previous">Previous</button><p><b id="lt"></b><span id="ln"></span></p><button id="nx">Next</button><button id="cl">Close</button></div></dialog>
+<script>{
+const D={{DATA}},$=i=>document.getElementById(i),lb=$('lb');let L=[],k=0
+const all=[...document.querySelectorAll('.gal figure')].map(f=>f.id.slice(1))
+const show=()=>{const i=L[k];$('li').src='shots/'+D.F[i];$('li').alt=D.T[i][0];$('lt').textContent=D.T[i][0]+(L.length>1?` (${k+1} of ${L.length})`:'');$('ln').textContent=D.T[i][1]+' '+D.F[i];$('pv').disabled=!k;$('nx').disabled=k==L.length-1}
+const go=d=>{const n=k+d;if(n>=0&&n<L.length){k=n;show()}}
+document.addEventListener('click',ev=>{const a=ev.target.closest('[data-s]');if(!a)return;ev.preventDefault();const own=a.getAttribute('data-s').split(',');if(a.closest('.gal')){L=all;k=all.indexOf(own[0])}else{L=own;k=Math.max(0,own.indexOf(a.textContent.trim()))}show();lb.showModal()})
+$('pv').onclick=()=>go(-1);$('nx').onclick=()=>go(1);$('cl').onclick=()=>lb.close()
+lb.onclick=ev=>{if(ev.target==lb)lb.close()}
+lb.addEventListener('keydown',ev=>{if(ev.key=='ArrowLeft')go(-1);if(ev.key=='ArrowRight')go(1)})
+let x0=0;lb.addEventListener('touchstart',ev=>{x0=ev.touches[0].clientX},{passive:true});lb.addEventListener('touchend',ev=>{const d=ev.changedTouches[0].clientX-x0;if(Math.abs(d)>50)go(d<0?1:-1)})
+}</script><script src="thumbs.js"></script></body></html>

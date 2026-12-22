@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Карта приложения Tariq</title>
+<meta name="claude:search" content="Разбор приложения Tariq (Коран) для iPhone на русском: карта экранов, 139 снимков, описание функций, цены, список плейсментов экрана оплаты с названиями, ошибки и то, что не проверено. Белая страница с тёмно-бирюзовой шапкой. Also known as Tariq app map, app teardown, UX audit, paywall placements.">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;700&family=Philosopher:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a1b);--ink:light-dark(#10292b,#e6f1f0);--mut:light-dark(#526869,#9db4b4);--line:light-dark(#d3dfde,#284143);--soft:light-dark(#e9f3f1,#13282a);--teal:light-dark(#00666b,#5cc6c4);--acc:light-dark(#c93a1e,#ff8a6b);--accbg:light-dark(#fdeae4,#3a1d16)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,64px) max(16px,calc((100% - 1200px)/2),4vw)}
+.scroll{overflow-x:auto}
+h1,h2,h3{font-family:Philosopher,"Golos Text",sans-serif;line-height:1.1;font-weight:700;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,50px)}h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:10px}h3{font-size:22px}
+p{margin:0;max-width:68ch}a{color:var(--teal)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.top{background:#005157;color:#fff;padding-bottom:0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px 48px;overflow:hidden}
+.top p{margin-top:18px;color:#d5eceb}.top .meta{font-size:14px;margin-bottom:28px}
+.phones{display:flex;gap:20px;justify-content:center;align-self:end;height:clamp(300px,38vw,470px)}
+.ph{flex:0 1 250px;border-radius:30px 30px 0 0;overflow:hidden;border:6px solid #06282b;border-bottom:0;background:#1a1a2e}
+.ph.b{margin-top:52px}.ph img{display:block;width:100%;height:auto}
+.nums{background:#00393e;color:#fff;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px;padding-block:24px}
+.nums b{display:block;font:700 34px/1.1 Philosopher,sans-serif}.nums div{font-size:14px;line-height:1.35;color:#d5eceb}.nums .p b{color:#ffa088}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;padding:0 max(8px,calc((100% - 1216px)/2),calc(4vw - 8px))}
+nav a{flex:none;padding:12px 10px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}nav a:hover{color:var(--teal)}
+.lead{color:var(--mut);margin-bottom:24px}
+.soft{background:var(--soft)}
+/* flow */
+svg{display:block;font:600 13px "Golos Text",sans-serif}
+.e path{fill:none;stroke:var(--mut);stroke-width:1.3;opacity:.6}.e .ac{stroke:var(--acc);opacity:.75}
+.n rect{fill:var(--bg);stroke:var(--line);stroke-width:1.3}.n text{fill:var(--ink)}.n.hub rect{stroke:var(--teal);stroke-width:3}
+.n.g .st{fill:var(--acc);font-size:11.5px}.n.pay rect{fill:#c93a1e;stroke:#c93a1e}.n.pay text{fill:#fff}.n.pay .st2{font-size:12px;font-weight:400}
+.n.x rect{stroke-dasharray:4 3;fill:none}.n.x text{fill:var(--mut);font-weight:400;font-size:12px}a.n{cursor:pointer}a.n:hover rect{stroke:var(--acc);stroke-width:2.5}
+/* gallery */
+.gal h3{margin-top:44px}.gal h3 span{color:var(--mut);font-weight:500}.gal h3+p{color:var(--mut);margin:4px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:24px 16px}
+figure{margin:0}figure a{display:block}figure img{width:100%;height:auto;display:block;border-radius:14px;background:#1a1a2e}
+figcaption{font-size:14px;line-height:1.4;margin-top:8px;color:var(--mut)}figcaption b{display:block;color:var(--ink)}figcaption small{display:block;font-size:13px;overflow-wrap:anywhere;margin-top:3px;opacity:.85}
+/* spec */
+.spec{columns:2;column-gap:20px}.spec section{break-inside:avoid;background:var(--soft);border-radius:14px;padding:20px 22px;margin-bottom:20px}
+.spec ul{margin:10px 0 0;padding-left:18px}.spec li{margin-bottom:7px}
+.s{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;padding:2px 3px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--mut)}td:first-child{font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:36px 48px}.two h3,.mb{margin-bottom:12px}.gap{margin-top:40px}
+.note{font-size:14px;color:var(--mut);margin-top:12px}code{font:600 13.5px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}h4{font-size:16px;margin:26px 0 2px}figcaption code{display:block;font-size:13px;color:var(--acc);margin-top:3px}@media(min-width:601px){.plc,.nop{table-layout:fixed}.plc th:nth-child(1){width:27%}.plc th:nth-child(2){width:33%}.plc th:nth-child(3){width:15%}.plc th:nth-child(5){width:9%}.nop th:nth-child(1){width:27%}.nop th:nth-child(3){width:12%}}.bad{color:var(--acc);font-weight:700}
+.f{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+.f li{padding:14px 0;border-top:1px solid var(--line)}.f b{display:block;margin-bottom:3px}.f span{font-size:15px}
+.bugs b{color:var(--acc)}.obs b,.obs span{color:var(--mut)}
+.pill{display:inline-block;background:var(--acc);color:var(--bg);border-radius:8px;padding:2px 9px;font-size:18px;margin-left:6px}.pill.g{background:var(--mut)}
+.ch{margin:0;padding-left:18px}.ch li{margin-bottom:6px}
+dialog{border:0;padding:0;background:#071516;color:#fff;width:100vw;height:100dvh;max-width:none;max-height:none}
+dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+dialog img{width:100%;height:100%;object-fit:contain;padding:12px}
+.bar{display:flex;gap:10px;align-items:center;justify-content:center;padding:10px 16px max(14px,env(safe-area-inset-bottom));background:#0d2628}
+.bar p{flex:0 1 460px;font-size:14px;line-height:1.35}.bar b{display:block;font-size:16px}
+button{font:600 15px "Golos Text",sans-serif;min-width:48px;min-height:44px;border:1px solid #4a7476;background:none;color:#fff;border-radius:10px;padding:0 14px;cursor:pointer}button:disabled{opacity:.3}
+@media(max-width:860px){.spec{columns:1}.two,.f{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.top{grid-template-columns:minmax(0,1fr)}.top .meta{margin-bottom:0}.phones{height:330px;gap:14px}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}nav{position:static}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{flex-wrap:wrap}.bar p{order:-1;flex:1 0 100%}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 8em}.stack td::before{content:attr(data-l);float:left;width:7.5em;margin-left:-8em;color:var(--mut);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])'))c.dataset.l=c.closest('table').rows[0].cells[c.cellIndex]?.textContent||''}).observe(document,{childList:true,subtree:true})</script>
+</head><body>
+<header class="band top"><div>
+<h1>Tariq: спокойное приложение с Кораном, где много бесплатного и часто просят оплату</h1>
+<p>Приложение показывает по одному аяту Корана. Ещё в нём есть полный текст Корана, время молитв, компас Киблы, счётчик зикров, викторина и список дел на день. Всё открывается с главного экрана, нижнего меню нет.</p>
+<p>Бесплатно доступны Коран, время молитв и четыре темы, но число аятов на главном экране ограничено. Главные проблемы: неверно указана скидка, не открывается связь с поддержкой, а платными отмечены настройки, которые работают бесплатно.</p>
+<p class="meta">Версия 1.53.0 (215). iPhone 14 Pro, iOS 27.0.1. Новая установка, бесплатный план. 22 декабря 2026 года.</p>
+</div><div class="phones">{{HERO}}</div></header>
+<div class="band nums"><div><b>43</b>разных экрана, без повторов</div><div><b>{{NS}}</b>снимков</div><div class="p"><b>23</b>места, где просят оплату</div><div><b>114</b>сур, все бесплатно</div><div><b>4 из 51</b>темы бесплатно</div><div><b>1 в день</b>новая тема викторины, всего 50</div></div>
+<nav class="scroll" aria-label="Разделы"><a href="#map">Карта</a><a href="#screens">Экраны</a><a href="#spec">Описание</a><a href="#money">Цены</a><a href="#placements">Плейсменты</a><a href="#findings">Проблемы</a><a href="#gaps">Не проверено</a></nav>
+<main>
+<div class="band" id="map"><h2>Всё начинается с главного экрана, а 21 путь ведёт к одному экрану оплаты</h2><p class="lead">Нажмите на блок, чтобы увидеть снимки. Толстая рамка – крупный раздел. Красным отмечены экраны оплаты и пути к ним. Пунктир – переход из приложения. На телефоне карту можно двигать вбок.</p><div class="scroll" tabindex="0" aria-label="Карта, можно прокрутить">{{FLOW}}</div></div>
+<div class="band soft gal" id="screens"><h2>Все экраны и состояния: {{NS}} снимков</h2><p class="lead">Нажмите на снимок, чтобы увеличить. Красным подписано название плейсмента, если снимок относится к экрану оплаты.</p>{{GAL}}</div>
+<div class="band" id="spec"><h2>Как работает каждый раздел</h2><p class="lead">Маленькие номера открывают снимки. Слово «предположение» значит, что этого не было видно напрямую.</p><div class="spec">{{SPEC}}</div></div>
+<div class="band soft" id="money"><h2>Подписка одна, а цена за год бывает разной</h2><p class="lead">Сначала всегда выбран год. Последнее предложение вдвое дешевле обычной годовой цены, но его показывают один раз.</p>{{PLAN}}
+<h3 class="gap mb">Что бесплатно, а что нет</h3>{{TIER}}<p class="note">Столбец Premium составлен по надписям и замкам в приложении. Сам Premium не проверяли.</p></div>
+<div class="band" id="placements"><h2>Плейсменты: 23 места, где открывается экран оплаты</h2><p class="lead">Названия придуманы для этого отчёта по схеме «раздел_действие». Какие названия использует само приложение, не видно.</p>{{PLC}}
+<h3 class="gap">Проверено: оплату не просят</h3><p class="lead">Здесь экран оплаты можно было бы ждать, но он не появился.</p>{{NOPL}}</div>
+<div class="band soft" id="findings"><h2>Ошибки и неудобства <span class="pill">{{NB}}</span></h2><p class="lead">Самое важное сверху.</p><ul class="f bugs">{{BUGS}}</ul>
+<h2 class="gap">Наблюдения <span class="pill g">{{NO}}</span></h2><ul class="f obs">{{OBS}}</ul>
+<h3 class="gap mb">Какие числа проверены</h3>{{CHK}}</div>
+<div class="band" id="gaps"><h2>Что не проверено</h2><p class="lead">И почему.</p><ul class="f">{{NOT}}</ul>
+<div class="two gap"><div><h3>Что изменилось в приложении</h3><ul class="ch">{{CHG}}</ul></div><div><h3>Что возвращено как было</h3><p>{{UND}}</p></div></div></div>
+</main>
+<dialog id="lb" aria-label="Снимок"><img id="li" alt=""><div class="bar"><button id="pv" >Назад</button><p><b id="lt"></b><span id="ln"></span></p><button id="nx">Дальше</button><button id="cl">Закрыть</button></div></dialog>
+<script>{
+const D={{DATA}},$=i=>document.getElementById(i),lb=$('lb');let L=[],k=0
+const all=[...document.querySelectorAll('.gal figure')].map(f=>f.id.slice(1))
+const show=()=>{const i=L[k];$('li').src='shots/'+D.F[i];$('li').alt=D.T[i][0];$('lt').textContent=D.T[i][0]+(L.length>1?` (${k+1} из ${L.length})`:'');$('ln').textContent=D.T[i][1]+' '+D.F[i];$('pv').disabled=!k;$('nx').disabled=k==L.length-1}
+const go=d=>{const n=k+d;if(n>=0&&n<L.length){k=n;show()}}
+document.addEventListener('click',ev=>{const a=ev.target.closest('[data-s]');if(!a)return;ev.preventDefault();const own=a.getAttribute('data-s').split(',');if(a.closest('.gal')){L=all;k=all.indexOf(own[0])}else{L=own;k=Math.max(0,own.indexOf(a.textContent.trim()))}show();lb.showModal()})
+$('pv').onclick=()=>go(-1);$('nx').onclick=()=>go(1);$('cl').onclick=()=>lb.close()
+lb.onclick=ev=>{if(ev.target==lb)lb.close()}
+lb.addEventListener('keydown',ev=>{if(ev.key=='ArrowLeft')go(-1);if(ev.key=='ArrowRight')go(1)})
+let x0=0;lb.addEventListener('touchstart',ev=>{x0=ev.touches[0].clientX},{passive:true});lb.addEventListener('touchend',ev=>{const d=ev.changedTouches[0].clientX-x0;if(Math.abs(d)>50)go(d<0?1:-1)})
+}</script><script src="thumbs-139.js"></script></body></html>
