@@ -1,0 +1,157 @@
+# Tariq 1.53.0 (215) walkthrough notes
+iPhone 14 Pro, iOS 27.0.1, free, fresh install, 2026-12-22
+Format: file → what it shows → how to get there
+
+- `001-welcome.jpg` → Welcome: logo, Start, Terms of Use line → first launch
+- `002-onboarding-intro.jpg` → Your routine, step by step: 3 value rows, Continue → Welcome > Start
+- `003-prompt-tracking.jpg` → System tracking (ATT) prompt over the attribution question → Onboarding intro > Continue; prompt appears at once
+- `004-onboarding-source.jpg` → Attribution question: TikTok, Instagram, Facebook, App Store, Friends / Family; Continue disabled until a choice → after Ask App Not to Track
+- `005-onboarding-know-you.jpg` → Interstitial: Let's get to know you → Source question > App Store > Continue
+- `006-onboarding-age.jpg` → Age question: 7 ranges from 17 or under to 55 or over, plus I'd rather not say → Let's get to know you > Continue
+- `007-onboarding-name.jpg` → Name question, keyboard open, Continue disabled while empty; no skip option seen → Age > I'd rather not say
+- `008-onboarding-name-filled.jpg` → Name filled with placeholder; first Continue tap only closed the keyboard (UX issue: two taps necessary) → type Guest > tap Continue once
+- `009-onboarding-familiarity.jpg` → Quran familiarity: know well, read frequently, read sometimes, just getting started → Name > Continue
+- `010-onboarding-faith.jpg` → Faith self-description, 4 answers, Continue disabled until a choice, no skip (placeholder answer used: first option) → Familiarity > Continue
+- `011-onboarding-prayers.jpg` → Prayers per day, 0 to 5 (placeholder used: 0) → Faith > Continue
+- `012-onboarding-goals.jpg` → Improve goals, multi-select checkboxes, 6 options (placeholder: Read the Holy Quran regularly). Progress bar jumps two steps here and before age: possible hidden/conditional steps (inferred) → Prayers > Continue
+- `013-onboarding-goal-text.jpg` → Free-text goal: Save goal (looks enabled while the field is empty) / Maybe later → Improve > Continue
+- `014-onboarding-reminders.jpg` → Notification primer: Prayer Notifications and Daily Reminders toggles (both off), Enable notifications, Maybe later → Goal text > Maybe later
+- `015-onboarding-reading-mode.jpg` → Verse display: Translation only (Recommended, default), Arabic + translation + transliteration, Arabic + translation, Arabic only. FINDING: Enable notifications with both toggles off silently skips to here, no system prompt → Reminders > Enable notifications (toggles off)
+- `016-onboarding-reminders-on.jpg` → Prayer Notifications toggle on (no prompt at toggle) → Reading mode > back > toggle
+- `017-prompt-notifications.jpg` → System notification prompt → Reminders (Prayer on) > Enable notifications
+- `018-onboarding-theme.jpg` → Theme picker, 6 backgrounds, no visible default selection, Confirm, text: Included in your free trial / Other themes will be available in the application → Reading mode > Continue
+- `019-onboarding-lockscreen-promo.jpg` → Lock Screen widget promo, random daily verse, Included in your free trial; no back button → Theme > Confirm (nothing selected)
+- `020-onboarding-social-proof.jpg` → Social proof: 97% of users feel an improvement in just 30 days (no source given), auto-scrolling reviews, Start my journey → Lock Screen promo > Continue
+- `021-onboarding-lets-go.jpg` → Transition: Let's begin the journey of faith towards Allah, Let's go! → Social proof > Start my journey
+- `022-onboarding-loader.jpg` → Plan loader: percent, 5 checklist steps, Salam Aleykum <name> → Let's go! (confetti first)
+- `023-paywall-onboarding-top.jpg` → PAYWALL A (onboarding): $9.99 per month; Free 7 Days (default, Most popular) then $4.17/month billed annually; reminder toggle default on; CTA Try for $0.00; No payment today; no close button visible → after plan loader
+- `024-paywall-onboarding-compare.jpg` → Paywall A: trial timeline (Dec 28 reminder, Dec 29 charge), Free vs Premium table, 4.8 rating, 70,000+ members → scroll paywall A
+- `025-paywall-onboarding-bottom.jpg` → Paywall A end: review carousel, Restore / Terms / Privacy → scroll paywall A to the end
+- `026-paywall-onboarding-close-visible.jpg` → Paywall A with X, which appears late (absent at first view, 16:20; present after ~50 s) → wait on paywall A
+- `027-paywall-onboarding-monthly.jpg` → Paywall A, monthly selected: CTA Start my journey, Cancel anytime, no price near CTA; trial reminder + timeline stay visible → paywall A > $9.99 per month
+- `028-paywall-last-offer.jpg` → PAYWALL B (exit offer): One last offer, -79% OFF, $9.99/mo struck, $2.08/mo billed annually, one-time offer, You will not see this offer again, CTA Start my journey; no trial mentioned; no close button at first → close paywall A with X
+- `029-paywall-last-offer-close.jpg` → Paywall B with X (appears within ~15 s) → wait on paywall B
+- `030-home-streak-overlay.jpg` → First day of your streak animation over Home → close paywall B
+- `031-home-jasmine-intro.jpg` → Mascot Jasmine: five quick questions, Let's go / Maybe later → after streak animation
+- `032-jasmine-quiz-q1.jpg` → Quiz 1 of 5: How many obligatory prayers does a Muslim perform each day? Three / Five / Seven → Jasmine > Let's go
+- `033-jasmine-quiz-wrong.jpg` → Wrong answer: orange on choice, green on correct, explanation → Q1 > Three
+- `034-jasmine-quiz-right.jpg` → Q2 (wudu) correct answer state, auto-advance → Q2 > Washing the face
+  - Quiz Q3: Which prophet raised the Kaaba together with his son Ismail? Ibrahim / Nuh / Musa
+  - Quiz Q4: Which prophet is mentioned by name most often in the Quran? Ibrahim / Musa / Isa
+  - Quiz Q5: Which prayer is performed just after sunset? Fajr / Isha / Maghrib
+- `035-jasmine-quiz-result.jpg` → Quiz result 4 OUT OF 5 (verified: 1 wrong given), says home verses are now chosen from the answers → Q5 > Maghrib
+- `036-home.jpg` → HOME: verse card 1:1; top: mosque, diamond (red dot), profile; verse actions share, like, AI sparkle; bottom: book, Daily Tasks (red dot), palette; hint Swipe up for another ayah. Mosque button is missing from the accessibility tree; icon buttons have no text labels → Quiz result > Start reading
+- `037-home-verse2.jpg` → Second verse 2:152 after swipe → Home > swipe up
+- `038-verse-explanation-loading.jpg` → AI Explanation of the Verse, Premium feature tag, Generating state → Home > sparkle
+- `039-verse-explanation-locked.jpg` → AI explanation gated: 2 lines visible, rest blurred, Go Premium. BUG: full locked text is exposed in accessibility tree (VoiceOver). Surah spelled AL-BAQARA here, Al-Baqarah on Home → wait ~5 s
+- `040-paywall-main-annual.jpg` → PAYWALL C (main): Annual $49.99/yr = $4.17/mo, 7 days free, struck $119.88, -80% OFF, Best Value, default; Monthly $9.99; Weekly $6.99; CTA Start my free trial; close button is a countdown spinner first → verse explanation > Go Premium
+- `041-paywall-main-monthly.jpg` → Paywall C, monthly selected: CTA Continue, no billing line. X visible after a few seconds. BUG: annual -80% OFF vs $119.88 is really 58.3% → paywall C > Monthly
+- `042-paywall-main-weekly.jpg` → Paywall C, weekly selected: $6.99/wk, CTA Continue → paywall C > Weekly
+- `043-paywall-main-diamond.jpg` → Paywall C footer: Yearly plan · billed $49.99 once a year; Restore, Terms of Use, Privacy Policy → Home > diamond > scroll
+- `044-tools-hub.jpg` → TOOLS FOR PRAYER hub: Tasbih, Qibla, Prayer Tutorial (star), Quiz, Ablutions/Wudu (star) → Home > mosque
+- `046-tasbih-complete.jpg` → 33/33 Complete! (confetti on completion); extra taps do nothing → 33 taps
+- `047-tasbih-99.jpg` → Target change to 99 resets count to 0 with no warning → Tasbih > 99
+- `048-tasbih-alhamdulillah.jpg` → Phrase change also resets the count (3 taps lost) → 3 taps > Alhamdulillah
+- `049-tasbih-allahuakbar-100.jpg` → Allahu Akbar, target 100; a fast double tap counted 1, not 2 → Allahu Akbar > 100 > double tap
+- `050-tasbih-fast-taps.jpg` → After Reset, 3 fast synthetic double taps (6 taps) count as 3 (caveat: automation) → Reset > 3 double taps
+  - FINDING tasbih: leaving the screen loses the count, phrase and target (3/100 Allahu Akbar became 0/33 SubhanAllah)
+- `051-prompt-location.jpg` → System location prompt (Precise: On); map covered on purpose → Tools > Qibla
+- `052-qibla-denied.jpg` → Qibla without permission: message only; FINDING no Settings link, no manual city (dead end) → location prompt > Don't Allow
+- `053-paywall-prayer-tutorial.jpg` → Paywall C from Prayer Tutorial → Tools > Prayer Tutorial
+- `054-paywall-ablutions.jpg` → Paywall C from Ablutions (Wudu) → Tools > Ablutions
+- `055-quiz-home.jpg` → Quran Quiz: 1/50 unlocked, Play now, theme list; day 1 The Five Prayers 9 questions; day 2 Purity and Ablutions countdown 23:43:54 (at 16:28, so unlock ~16:12 next day = 24 h from install, inferred) → Tools > Quiz
+- `056-quiz-list-locked.jpg` → Theme list, days 16-24 locked → scroll quiz list
+- `057-quiz-list-end.jpg` → Theme list end, days 44-50 → scroll to end
+  - 50 quiz themes: 1 The Five Prayers (9 questions), 2 Purity and Ablutions, 3 The Pillars of Islam, 4 The Prophets, 5 The Life of the Prophet, 6 Knowing the Quran, 7 Ramadan and Fasting, 8 The Pillars of Faith, 9 The Companions, 10 Women of Islam, 11 The pilgrimage, 12 Zakat and charity, 13 Everyday remembrance, 14 The names of Allah, 15 The angels, 16 The short surahs, 17 The holy places, 18 Good character, 19 Family and parents, 20 Lawful and unlawful, 21 The hijri calendar, 22 The Last Day, 23 Paradise and Hell, 24 The great battles, 25 Sunnah and hadith, 26 Sciences of the Quran, 27 Friday, 28 Travel and prayer, 29 Creation and animals, 30 Everyday Arabic words, 31 Ibrahim, 32 Musa and Pharaoh, 33 The story of Yusuf, 34 Isa and Maryam, 35 Supplications of the Quran, 36 The art of recitation, 37 Names of the surahs, 38 The four caliphs, 39 The great scholars, 40 Seeking knowledge, 41 Patience and trial, 42 Repentance, 43 Gratitude, 44 Diseases of the heart, 45 The tongue and speech, 46 Neighbours and community, 47 Work and trade, 48 The body and health, 49 Dress and modesty, 50 Raising children
+- `058-quiz-locked-alert.jpg` → Alert: Coming soon. This theme unlocks on day 47. A new theme is waiting for you every day. OK (time gate, no upsell) → tap Work and trade
+- `059-quiz-question.jpg` → Theme quiz Question 1 of 9 (same question as Jasmine Q1) → Quiz > Play now
+- `060-quiz-answer.jpg` → Theme quiz correct answer + explanation + Continue. Quiz not completed on purpose (no test data) → Q1 > Five
+- `061-reading-hub.jpg` → READING hub: Quran (free), Hadith, Tafsir, Duas, Sirah, Islamic Stories (Premium feature tag + star) → Home > book
+- `062-reading-hub-bottom.jpg` → Reading hub end: 6 tiles in total → scroll Reading
+- `063-paywall-islamic-stories.jpg` → Paywall C from Islamic Stories → Reading > Islamic Stories
+- `064-quran-list.jpg` → Quran surah list: search, 114 of 114 Surahs, number, transliteration, English, Arabic, ayah count (first 9 counts verified correct). Spelling Al-Baqara / Al-Faatiha differs from Home (Al-Baqarah / Al-Fatihah) → Reading > Quran
+  - FINDING: Hadith, Tafsir, Duas, Sirah, Islamic Stories each open Paywall C; X returns to HOME, not Reading (Tools paywalls return to Tools)
+- `065-quran-search-empty.jpg` → BUG: search baqarah (the spelling Home shows) = 0 of 114, blank empty state → Quran > search
+- `066-quran-search-match.jpg` → Search cow = 1 result (matches English name; number 36 also works) → Quran > search cow
+- `067-rating-gate.jpg` → Rating gate: Do you like the Tariq app? Yes, I love it! / Not really. Opens on top of the first surah opened, no close button. Yes not tapped (likely system review, inferred) → Quran > Al-Faatiha (first open)
+- `068-quran-reader.jpg` → Surah reader: header (number, names, 7 Ayahs, Meccan), basmala banner, verse cards with Arabic, transliteration, translation, bookmark. FINDINGS: basmala twice in surah 1 (banner + verse 1) with two different translations; Translation only choice ignored; no back button; Not really just dismisses rating card (no feedback form) → rating gate > Not really
+- `069-quran-reader-end.jpg` → End of surah 1: no next-surah control, no audio; check Arabic glyphs in verses 6-7 → scroll to end
+- `070-quran-bookmark-on.jpg` → Verse 1:7 bookmark on (gold). No toast. TEMP: must be removed → reader > bookmark icon
+  - Arabic glyph check verses 6-7: OK at full size, not a bug. TEMP DATA: bookmark 1:7 ON, remove later
+- `071-quran-list-resume.jpg` → Quran list with Bookmarks > RESUME card (surah, ayah, play, trash). FINDING: reader closes only by pull-down on title bar; no back button, edge swipe does nothing → bookmark > pull reader down
+- `072-quran-reader-s9.jpg` → Surah 9 correctly has no basmala banner (so the surah 1 duplicate is a missed special case) → Quran > At-Tawba
+  - FINDING: back arrow in Quran list goes to Home, skips the Reading hub it was opened from
+- `073-daily-actions.jpg` → Daily Actions: Weekly Progress, Total 0, Streak 0, Good Deed (Hold to complete), Daily Prayers 0/5, Mecca fallback times → Home > Daily Tasks (free plan, no paywall)
+- `074-daily-actions-prayers.jpg` → 5 prayers with times (05:33 12:22 15:23 17:46 19:14, Mecca), checkboxes, Tasks reset in 07:25:00 (check at 16:35: pass) → Daily Actions > scroll down
+- `075-prayer-times.jpg` → Prayer times settings: today's times (Mecca), Asr calculation Automatic/Standard/Hanafi, Manual adjustment → Daily Actions > Adjust prayer times
+- `076-prayer-times-hanafi.jpg` → Hanafi selected, Asr 16:08 (own calc 16:08.2: pass; standard 15:23.2: pass). Set back to Automatic → Prayer times > Hanafi
+- `077-prayer-times-methods.jpg` → Calculation methods list (Automatic default, MWL, ISNA, France, Moonsighting, Karachi, Diyanet, Egypt, Umm Al-Qura...) → Prayer times > scroll down
+  - CHECK Mecca 22 Dec own calc: Fajr 18.5deg 05:32.7 (app 05:33), noon 12:19 (app 12:22), sunset 17:44 (app 17:46), +90 = 19:14 (app 19:14). Shown Maghrib-Isha gap is 88 min, method text says 90 min; +3/+2 min margins inferred
+- `078-prayer-times-high-latitude.jpg` → End of 22 named methods (Indonesia, Malaysia, Singapore, Russia, Morocco, Algeria, Tunisia, Jordan, Dubai, Kuwait, Qatar, Gulf, Lisbon, Tehran); High latitude: Angle based (default, Recommended), Middle of the night, One seventh → Prayer times > bottom
+- `079-prayer-times-manual.jpg` → Manual adjustment Isha +41 = 19:55 (19:14+41: pass). No cap seen up to +41. Undone to 0 → Prayer times > Manual adjustment > + x41
+- `080-daily-actions-checked.jpg` → Fajr ticked: strikethrough, 1/5 completed; Total and Streak stay 0. Undone → Daily Actions > tap Fajr
+  - EXTERNAL: Daily Actions location banner opens iOS Settings (top level when seen, not the Tariq page). Capture deleted (account name). Fajr unticked again: 0/5.
+- `081-themes.jpg` → Themes grid: 4 FREE (white, black selected, green, mosque sunset), rest locked; Unlock all; gear = Appearance → Home > palette
+- `082-themes-locked.jpg` → Locked photo themes (middle of grid) → Themes > scroll
+- `083-themes-end.jpg` → End of grid: 17 rows x 3 = 51 themes, 4 free, 47 locked, 1 ANIMATED (camels). More themes coming soon! Turn on notifications to be notified. → Themes > bottom
+- `084-home-theme-sunset.jpg` → Home with free mosque sunset theme (set back to black) → Themes > sunset > back
+- `085-paywall-locked-theme.jpg` → Paywall C from a locked theme; spinner in place of X → Themes > locked theme
+- `086-paywall-unlock-all.jpg` → Paywall C with X visible, from Unlock all → Themes > Unlock all
+- `087-appearance-text-font.jpg` → Appearance editor, Text tab, Aa: fonts System/Palatino (default)/Times New Roman/Georgia..., size slider, X, Done; Al-Faatiha spelling → Themes > gear
+  - FINDING: closing Paywall C from Themes returns to Home, not Themes
+- `088-appearance-text-style.jpg` → Text > A: Bold, Italic, Underline; align left/centre (default)/right → Appearance > A
+- `089-appearance-text-color.jpg` → Text > colour: none + 44 swatches; editor fonts also Didot, Optima, Futura, Gill Sans, Helvetica Neue... → Appearance > colour wheel
+- `090-appearance-max-size.jpg` → Red text and maximum size in preview (then Reset) → Appearance > red > slider to top
+- `091-appearance-background.jpg` → Background tab: Toggle Ayah Card (off), Card Border and Card Shadow disabled until card is on; icons card/eye/arrows/reset → Appearance > Background
+- `092-appearance-card-on.jpg` → Ayah card on; Border (off) and Shadow (on) become active → Background > Toggle Ayah Card
+- `093-appearance-visibility.jpg` → Show Arabic Text (off), Transliteration (off), Translation (on), Verse Name (on) → Background > eye
+- `094-appearance-scroll-direction.jpg` → Scroll Direction: Vertical (default) / Horizontal → Background > arrows
+- `095-appearance-all-text.jpg` → All 4 text parts on, free, no paywall in editor (paywall C lists Choose your reading mode as premium) → Background > eye > Arabic + Transliteration on
+- `096-appearance-empty-card.jpg` → EDGE: all 4 text parts off, empty card, no warning, Done stays enabled. Closed with X (discards, no confirm) → Background > eye > all off
+- `097-profile-top.jpg` → Profile: Welcome Guest, Upgrade Now, Your Content: Liked Ayahs 0, My Prayer Plan*, Scrolling Mode*, Reciter* (* premium star), Prayer times, Reading Topics; dark icons on dark rows → Home > profile
+- `098-profile-preferences.jpg` → Name field + Save, Language English, Prayer Notifications off, Daily Reminders off, Display Settings toggles Arabic/Translit/Translation/Verse Name/Full Verses → Profile > scroll
+- `099-profile-display-premium.jpg` → Text Style, Alignment, Scroll Direction, Text Color all with premium star; Menstruation Mode off (free); Legal → Profile > scroll
+- `100-profile-bottom.jpg` → Legal: Privacy, Terms; Support: Jasmine's Help, Contact Us, I have an access code; About, Version 1.53.0 → Profile > bottom
+- `101-jasmine-help.jpg` → Jasmine help overlay on Home: show you the features? Yes / No (typed text; whole overlay is one a11y element) → Profile > Jasmine's Help
+- `102-jasmine-tour-1.jpg` → Tour 1: explanations button → Jasmine > Yes
+- `103-jasmine-tour-2.jpg` → Tour 2: reading menu bottom left → tap anywhere
+- `104-jasmine-tour-3.jpg` → Tour 3: customise button bottom right → tap anywhere
+- `105-jasmine-tour-4.jpg` → Tour 4: prayer tools top left → tap anywhere
+- `106-jasmine-tour-5.jpg` → Tour 5: Awesome! And now... the moment everyone has been waiting for... → tap anywhere
+- `107-jasmine-tour-6.jpg` → Tour 6: lock screen widget via profile (premium feature, tour does not say so) → tap anywhere
+- `108-jasmine-tour-7.jpg` → Tour 7 (last): find me in the menu top right. See you soon! → tap anywhere
+- `109-liked-empty.jpg` → Liked Ayahs empty state: 0 ayahs saved; Double-tap or tap the heart → Profile > Liked Ayahs
+- `110-paywall-prayer-plan.jpg` → Paywall C from My Prayer Plan → Profile > My Prayer Plan
+- `111-paywall-scrolling-mode.jpg` → Paywall C, second copy variant: Tired of reading the same verses? Unlock premium now. Same prices → Profile > Scrolling Mode
+- `112-profile-widgets.jpg` → Lockscreen Widget*, Home Screen Widget*, Verse frequency* (One verse a day), Preferences → Profile > scroll
+  - PAYWALL C (standard copy) also from: Profile > My Prayer Plan, Reciter, Upgrade Now. All return to Home after X.
+- `113-paywall-lockscreen-widget.jpg` → Paywall C from Lockscreen Widget (spinner before X) → Profile > Lockscreen Widget
+  - PAYWALL C also from: Home Screen Widget, Verse frequency (confirmed).
+- `114-reading-topics.jpg` → Topic wheel: Basic selected; toggle Show the selected topic icon on the main screen (off); neighbours Guidance, Faith → Profile > Reading Topics
+- `115-paywall-topic.jpg` → Paywall C from topic Faith. FINDING: Reading Topics row has no star and wheel no lock → Reading Topics > Faith
+  - FINDING: swipe on topic wheel (finger lifts on another topic) opens Paywall C; full topic list not visible to free users. Only Basic, Guidance, Faith names seen. NOT COVERED: other topic names (tap, swipe tried)
+- `116-paywall-topic-toggle.jpg` → Paywall C variant 2 from topic icon toggle (toggle has no star) → Reading Topics > Show the selected topic icon
+- `117-prayer-notifications-error.jpg` → Error alert: Failed to schedule prayer notifications. Please check permissions. Only OK, no Settings link; toggle stays off → Profile > Prayer Notifications (permission refused)
+- `118-daily-reminders-error.jpg` → Error alert: Failed to schedule notification. Please check permissions. Only OK → Profile > Daily Reminders (permission refused)
+- `119-language-list.jpg` → 13 languages: English, Francais, Deutsch, Arabic, Indonesia, Melayu, Nederlands, Espanol, Turkce, Italiano, Russian, Svenska, Dansk + Cancel; current language not marked → Profile > Language
+- `120-home-blank.jpg` → EDGE: all 4 display toggles off = Home has no verse, only action buttons; no guard. Restored → Profile > Display Settings all off > Home
+- `121-profile-style-rows.jpg` → Premium star: Toggle Ayah Card, Font Palatino, Text Size Normal (16), Text Style, Alignment. Show Full Verses free (tested, set off again) → Profile > scroll
+- `122-profile-starred-works.jpg` → FINDING: starred Toggle Ayah Card ON on free plan, no paywall; reveals Card Border/Card Shadow. Bold (starred) also works. To be undone → Profile > Toggle Ayah Card
+- `123-profile-style-changed.jpg` → Free plan: Bold, right align, horizontal scroll set with no paywall (all starred); Menstruation Mode on (free). Text sizes Small 14, Normal 16, Large 18, Very Large 20, Huge 24. To be undone → Profile > style rows
+- `124-home-styled-horizontal.jpg` → Home on free plan with card, bold, right align, horizontal scroll. BUG: hint still says 'Swipe up for another ayah' with horizontal scroll; verse reference stays centred → Profile style changes > Home > swipe left
+- `125-daily-actions-menstruation.jpg` → Prayers greyed, 'Paused', 'Menstruation mode is on: prayers are lifted for now.'; good deed stays active → Menstruation Mode on > Daily Tasks
+- `126-profile-text-color.jpg` → Text Color expanded: Default chip + swatches; bold/align/scroll undone → Profile > Text Color
+- `127-profile-font-list.jpg` → Fonts: System (Default), Times New Roman, Georgia, Palatino (selected), Courier New, Menlo, Futura, Gill Sans, Helvetica Neue, Baskerville, Didot, Optima, Verdana, Trebuchet MS, American Typewriter, Noteworthy, Chalkboard SE, more below → Profile > Font
+- `128-access-code.jpg` → Access my account: 'Enter the code from the email you received after subscribing.' field TQ-XXXX-XXXX, Continue disabled while empty; Latin code but the keyboard stays on the user's non-Latin layout. Not submitted → Profile > I have an access code
+- `129-contact-us-error.jpg` → BUG: alert 'Error / Unable to open this link', only OK, no e-mail address shown (mail link inferred) → Profile > Contact Us
+- `130-home-liked.jpg` → Heart red after like, no toast. 2:186 shown as excerpt with no ellipsis or excerpt mark → Home > heart
+- `131-liked-one.jpg` → 1 ayah saved; card with Arabic+transliteration+translation, X to remove. BUG: full verse in a different translation than Home; spelling Al-Baqara vs Al-Baqarah → Profile > Liked Ayahs
+- `132-home-heart-stale.jpg` → BUG: verse removed from Liked list, but heart on Home stays red; double-tap then does not save it (count stays 0) → Liked Ayahs > X > back to Home
+- `133-profile-liked-zero.jpg` → Evidence for 132: Liked Ayahs count 0 while the heart on Home is red → Home > profile
+- `134-home-share.jpg` → iOS share sheet: PNG image 42 KB, title is a UUID; no contacts shown. Nothing shared → Home > share
+- `135-home-full-verse.jpg` → Arabic + transliteration + full verses on: complete 2:186 in other translation, spelling changes to Al-Baqara. BUG: action buttons overlap the 'Swipe up' hint. All undone afterwards → Profile > 3 toggles on > Home
+- `136-home-cold-launch.jpg` → Cold launch: opens Home directly, last verse kept, no paywall, no offer, no streak overlay; settings confirmed back to initial → restart app
+- `137-home-daily-limit.jpg` → FREE LIMIT: 'Daily limit reached' 07:00:06 'Come back later or go Premium for unlimited access.' 'Reading, tools, profile, daily actions & themes are still available.' Go Premium. Came between 6 and 18 swipes after the cold launch (about 4 verses seen before). Swipe down does not bring back earlier verses. Countdown ends at midnight: PASS → Home > swipe up (18x)
+- `138-paywall-daily-limit.jpg` → Paywall C from daily limit card; X appears after spinner; X returns to the limit card. No automatic second paywall → Daily limit card > Go Premium
+- `045-tasbih.jpg` → Tasbih: SubhanAllah, target 33, count 0 → Tools > Tasbih (captured again at 17:04)
+- `139-qibla-compass.jpg` → Qibla with location on: dial N/E/S/W, gold arrow, Kaaba label with a plain white square (icon fault), text 'Rotate your device until the arrow points up'. No degrees, distance, city, calibration or accuracy hint. Taps on the dial and the square do nothing → Tools > Qibla (location permission turned on by the user in iOS Settings)
